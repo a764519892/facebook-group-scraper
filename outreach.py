@@ -179,6 +179,11 @@ _BUYER_ASKS = [
 ]
 _BUYER_RE = re.compile("|".join(_BUYER_ASKS), re.I)
 
+# Someone looking for a crochet chart/pattern is a lead we contact by hand,
+# not a post we auto-reply to with a yarn product.
+_CHART_RE = re.compile(
+    r"(chart|sơ đồ|hướng dẫn|công thức|mẫu|pattern|đồ hình|biểu đồ|đồ án)", re.I)
+
 # A price list or clearance post is a seller, not a buyer.
 _SELLER_RE = re.compile(
     r"(xả lô|xả kho|xã kho|thanh lý|thanh lí|\bpass\b|bán sỉ|giá sỉ|\bsll\b|"
@@ -201,7 +206,7 @@ def is_buyer_post(text):
     passing (for example a chart post).
     """
     t = text or ""
-    if _SELLER_RE.search(t) or _COMPLAINT_RE.search(t):
+    if _SELLER_RE.search(t) or _COMPLAINT_RE.search(t) or _CHART_RE.search(t):
         return False
     for sentence in re.split(r"[\n.!?。！？]+", t):
         if _BUYER_RE.search(sentence) and detect_family(sentence):

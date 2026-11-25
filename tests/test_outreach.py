@@ -42,7 +42,17 @@ class BuyerGate(unittest.TestCase):
         ]:
             self.assertFalse(outreach.is_buyer_post(text), text)
 
-    def test_complaints_about_another_seller_are_rejected(self):
+    def test_chart_seekers_are_not_auto_replied(self):
+        # Charts/patterns are leads we contact by hand, not auto-reply targets.
+        for text in [
+            "Tìm chart móc len cho bé búp bê",
+            "cần sơ đồ móc áo len cotton",
+            "ai có chart móc len không ạ",
+            "xin hướng dẫn móc búp bê",
+        ]:
+            self.assertFalse(outreach.is_buyer_post(text), text)
+        # A plain yarn buyer is still eligible.
+        self.assertTrue(outreach.is_buyer_post("em cần tìm len nhung mèo ở miền bắc"))
         # Advertising under someone's bad-experience post reads as tone-deaf.
         text = ("Em mua len bên fb e mua theo sỉ, shop từ chối hoàn. "
                 "Tiện thể mọi người hỏi ai bán màu len 48 sáng như dưới ko ạ")
