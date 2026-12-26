@@ -15,6 +15,9 @@ login-profile/
 # --- Local environment and caches ----------------------------------------------
 .venv/
 venv/
+mac/.passphrase
+mac/logs/
+mac/dashboard.pid
 __pycache__/
 *.py[cod]
 .pytest_cache/
